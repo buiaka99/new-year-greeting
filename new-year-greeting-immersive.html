@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b20">
+<title>新年 · 星河启幕</title>
+<style>
+:root{--gold:#ffd98a;--gold2:#fff2c7;--red:#ff647c;--ink:#080b20;--panel:rgba(10,15,39,.76);--line:rgba(255,220,155,.22)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:#fff;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 20%,rgba(2,4,18,.2) 68%,rgba(2,4,18,.76) 100%)}
+.topline{position:fixed;top:24px;left:0;right:0;text-align:center;pointer-events:none;color:#e8d7ae;font-size:11px;letter-spacing:.55em;opacity:.78}
+.hero{position:fixed;left:0;right:0;top:50%;transform:translateY(-45%);text-align:center;pointer-events:none;padding:0 16px}
+.kicker{font-size:clamp(11px,1.4vw,15px);letter-spacing:.65em;color:#ffe7b4;text-shadow:0 0 18px #ffb84d;margin-bottom:12px}
+.year{font-family:Georgia,"Times New Roman",serif;font-size:clamp(86px,19vw,230px);font-weight:700;letter-spacing:.045em;line-height:.95;color:transparent;background:linear-gradient(180deg,#fffbe7 3%,#ffe6a0 34%,#e9a94d 68%,#fff0bf 100%);background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 0 12px rgba(255,190,89,.45)) drop-shadow(0 0 48px rgba(255,120,52,.3));animation:yearIn 1.8s cubic-bezier(.16,.8,.2,1) both}
+@keyframes yearIn{from{opacity:0;transform:translateY(35px) scale(.86);filter:blur(12px)}to{opacity:1;transform:none;filter:drop-shadow(0 0 12px rgba(255,190,89,.45)) drop-shadow(0 0 48px rgba(255,120,52,.3))}}
+.recipient{font-size:clamp(19px,3vw,34px);font-weight:500;letter-spacing:.18em;color:#fff5df;text-shadow:0 0 18px rgba(255,194,105,.75);margin-top:20px;min-height:1.5em}
+.message{max-width:760px;margin:12px auto 0;color:#f5dcb8;font-size:clamp(13px,1.7vw,18px);line-height:1.9;letter-spacing:.12em;text-shadow:0 2px 12px #160d20;white-space:pre-wrap}
+.signature{margin-top:20px;color:#d9bd91;font-size:12px;letter-spacing:.28em}
+.bottom{position:fixed;bottom:25px;left:0;right:0;text-align:center;color:rgba(255,232,194,.62);font-size:10px;letter-spacing:.35em;pointer-events:none}
+.panel{position:fixed;top:18px;left:18px;width:min(340px,calc(100vw - 36px));max-height:calc(100vh - 36px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:15px;backdrop-filter:blur(18px);box-shadow:0 18px 55px #0008;z-index:5;transition:opacity .3s,transform .3s}
+.panel-head{display:flex;align-items:center;gap:9px;padding:13px 15px;border-bottom:1px solid var(--line);color:#f8dca9;font-size:12px;letter-spacing:.12em}
+.spark{width:8px;height:8px;border-radius:50%;background:#ffcf79;box-shadow:0 0 12px #ffb84d}
+.panel-head small{margin-left:auto;color:#9c8c78;font-size:10px;letter-spacing:.08em}
+.form{padding:14px 15px 16px;display:grid;gap:11px}
+label{display:grid;gap:6px;color:#cbb99b;font-size:11px;letter-spacing:.08em}
+input,textarea,select{width:100%;border:1px solid rgba(255,224,170,.18);border-radius:8px;background:rgba(255,255,255,.055);padding:10px 11px;color:#fff4df;font:13px inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#e6bd78;box-shadow:0 0 0 2px #e6bd781c}
+textarea{resize:vertical;min-height:72px;line-height:1.6}select option{background:#10152d;color:#fff}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:3px}
+button{border:1px solid rgba(255,220,155,.28);border-radius:9px;background:rgba(255,255,255,.07);color:#f8e8c8;padding:10px 11px;font-size:12px;letter-spacing:.06em;cursor:pointer;transition:.2s}
+button:hover{background:rgba(255,207,126,.15);border-color:#f2c77d;transform:translateY(-1px)}
+button.primary{background:linear-gradient(135deg,#a94b3e,#d18a4d);border-color:#e9b66e;color:#fff8e9;box-shadow:0 5px 18px #8e3d3444}
+.note{color:#8f8b91;font-size:10px;line-height:1.6}
+.tools{position:fixed;right:18px;top:18px;display:flex;gap:8px;z-index:4}
+.tools button{background:var(--panel);backdrop-filter:blur(12px);padding:9px 12px}
+body.clean .panel,body.clean .tools{opacity:0;pointer-events:none;transform:translateY(-6px)}
+body.clean{cursor:none}
+#toast{position:fixed;z-index:10;top:22px;left:50%;transform:translate(-50%,-10px);opacity:0;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:#10162beF;color:#fff0d3;font-size:12px;transition:.25s;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:650px){.panel{top:10px;left:10px;width:min(290px,calc(100vw - 20px));max-height:55vh}.tools{top:auto;right:10px;bottom:12px;flex-direction:column}.tools button{padding:8px 10px}.topline{top:12px}.hero{top:51%}.bottom{bottom:15px}.message{max-width:90vw}}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas><div class="vignette"></div>
+<div class="topline">A NEW CHAPTER BEGINS · 2027</div>
+<section class="hero" aria-live="polite">
+  <div class="kicker" id="kicker">岁序更替 · 华章日新</div>
+  <div class="year" id="year">2027</div>
+  <div class="recipient" id="recipient">致最特别的你</div>
+  <div class="message" id="message">愿新的一年，心有所悦，业有所成；<br>所行皆坦途，所遇皆温柔。</div>
+  <div class="signature" id="signature">—— 来自一份特别的祝福</div>
+</section>
+<div class="bottom">烟火向星辰 · 所愿皆成真　✦　点击夜空，点燃一场专属烟花</div>
+
+<aside class="panel" id="panel">
+  <div class="panel-head"><span class="spark"></span> NEW YEAR · 祝福定制 <small>PERSONAL EDITION</small></div>
+  <div class="form">
+    <label>祝福对象 / 收件人<input id="to" maxlength="24" value="最特别的你" placeholder="例如：张三 / 亲爱的家人"></label>
+    <label>祝福语<textarea id="words" maxlength="150">愿新的一年，心有所悦，业有所成；
+所行皆坦途，所遇皆温柔。</textarea></label>
+    <label>落款 / 送祝福的人<input id="from" maxlength="24" value="一份特别的祝福" placeholder="例如：你的朋友"></label>
+    <label>主视觉年份<select id="yearSelect"><option value="2027">2027 · 新年</option><option value="2028">2028 · 新年</option><option value="2029">2029 · 新年</option><option value="2030">2030 · 新年</option></select></label>
+    <label>烟花色调<select id="palette"><option value="gold">鎏金盛典</option><option value="red">新岁中国红</option><option value="blue">星河冰蓝</option><option value="purple">梦幻紫金</option><option value="rainbow">彩虹幻境</option><option value="aurora">极光盛典</option><option value="neon">霓虹派对</option></select></label>
+    <div class="actions">
+      <button class="primary" id="apply">生成祝福</button>
+      <button id="random">随机祝福语</button>
+      <button id="fire">再放一场烟花</button>
+      <button id="giant">释放巨型烟花</button>
+      <button id="export">保存祝福卡</button>
+    </div>
+    <div class="note">沉浸观赏：按 H 隐藏控制面板，点击画面点燃烟花；偶尔会有巨型烟花登场。祝福卡可保存为 PNG。</div>
+  </div>
+</aside>
+<div class="tools"><button id="hide">隐藏界面 · H</button><button id="fullscreen">全屏展示</button></div>
+<div id="toast"></div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d');
+let W=0,H=0,dpr=1,particles=[],rockets=[],stars=[],last=0,elapsed=0,flash=0,shake=0,nextGiantAt=7;
+const TAU=Math.PI*2;
+const palettes={
+ gold:['#fff9dc','#ffe08a','#ffb347','#ff874d','#fff1b8','#f6a6a6','#ffd4a3'],
+ red:['#fff5d6','#ffdf81','#ff696f','#f52f62','#ff9b62','#ffd1a8','#ffffff'],
+ blue:['#f1ffff','#a8efff','#54c8ff','#668bff','#d5ddff','#75f0d2','#ffffff'],
+ purple:['#fff1ff','#f1b4ff','#c68cff','#8e79ff','#ffb6d5','#ffe0a3','#ffffff'],
+ rainbow:['#ff4d6d','#ff8c42','#ffd93d','#8ce99a','#4dd4ac','#4dabf7','#9775fa','#f783ac','#ffffff'],
+ aurora:['#b8fff1','#66e6c5','#5dc8ff','#8d9eff','#c7a4ff','#f3c4ff','#faffd6'],
+ neon:['#ff4fd8','#ff5e5b','#ffbd4a','#d6ff4f','#38f6d2','#38bdf8','#9b72ff','#ffffff']
+};
+let palette='gold';
+function resize(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  stars=Array.from({length:Math.floor(W*H/4200)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.2,p:Math.random()*TAU,s:.4+Math.random()*1.2}));
+}
+addEventListener('resize',resize);resize();
+function rand(a,b){return a+Math.random()*(b-a)}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function launch(x=rand(W*.08,W*.92),y=rand(H*.12,H*.58),kind='normal'){
+  rockets.push({x,y:H+rand(12,45),target:y,v:kind==='giant'?rand(6.5,8.3):rand(4.1,6.4),kind,trail:[]});
+}
+function burst(x,y,power=1,kind='normal'){
+  const colors=palettes[palette]||palettes.gold;
+  const giant=kind==='giant', willow=kind==='willow', ring=kind==='ring';
+  const count=giant?Math.floor(rand(270,340)):Math.floor(rand(92,132)*power);
+  for(let i=0;i<count;i++){
+    const a=(i/count)*TAU+rand(-.035,.035);
+    const outer=giant && i%3!==0;
+    const speed=giant?(outer?rand(7.0,10.2):rand(3.6,6.3)):ring?rand(4.5,5.2):rand(2.0,6.0)*power;
+    const sp=willow?speed*.72:speed;
+    const depth=rand(.7,1.65);
+    const color=giant&&i%9===0?'#ffffff':pick(colors);
+    const life=willow?rand(125,185):giant?rand(92,150):rand(58,112);
+    particles.push({x,y,px:x,py:y,vx:Math.cos(a)*sp*depth,vy:Math.sin(a)*sp*depth,
+      life,max:life,size:rand(1.1,giant?4.4:2.9)*depth,color,drag:rand(.984,.994),
+      gravity:willow?rand(.028,.052):rand(.012,.032),glow:giant?rand(9,17):rand(5,10),
+      streak:giant?rand(5,15):rand(2,7)});
+  }
+  // 每次爆炸补一圈细密的白金色火星，让中心更明亮、更有层次。
+  const coreCount=giant?62:24;
+  for(let i=0;i<coreCount;i++){
+    const a=Math.random()*TAU,sp=giant?rand(1.1,4.2):rand(.5,2.6);
+    const life=rand(giant?38:22,giant?70:48);
+    particles.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life,max:life,
+      size:rand(1.5,giant?3.8:3),color:pick(['#ffffff','#fff7d6','#ffe7a5']),drag:.968,
+      gravity:.035,glow:giant?16:10,streak:rand(3,9)});
+  }
+  flash=Math.max(flash, giant ? 0.19 : 0.045);
+  shake=Math.max(shake,giant?4.2:.55);
+  if(particles.length>3200)particles.splice(0,particles.length-3200);
+}
+function giantShow(x=rand(W*.22,W*.78),y=rand(H*.16,H*.38)){
+  burst(x,y,1.55,'giant');
+  // 主烟花绽放后，再补一朵错位的小型副花，形成层叠的舞台效果。
+  setTimeout(()=>burst(x+rand(-W*.12,W*.12),y+rand(-H*.08,H*.08),1.05,'normal'),240);
+  setTimeout(()=>burst(x+rand(-W*.17,W*.17),y+rand(-H*.12,H*.10),.82,'willow'),520);
+}
+function frame(ts){
+  const dt=Math.min(2,(ts-last)/16.67||1);last=ts;elapsed+=dt;const seconds=elapsed/60;
+  ctx.fillStyle='rgba(4,7,24,.145)';ctx.fillRect(0,0,W,H);
+  ctx.save();
+  if(shake>.08){ctx.translate(rand(-shake,shake),rand(-shake,shake));shake*=Math.pow(.84,dt);}
+  // 背景星点：亮度轻微呼吸，拉开远景层次。
+  for(const s of stars){const a=.2+.62*(.5+.5*Math.sin(elapsed*.025*s.s+s.p));ctx.globalAlpha=a;ctx.fillStyle='#e7efff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,TAU);ctx.fill();}
+  ctx.globalAlpha=1;
+  // 常规烟花持续铺满不同高度；间隔不完全规律，避免机械感。
+  if(Math.random()<.029)launch(rand(W*.06,W*.94),rand(H*.10,H*.62));
+  if(seconds>=nextGiantAt){launch(rand(W*.16,W*.84),rand(H*.15,H*.43),'giant');nextGiantAt=seconds+rand(10,16);}
+  for(let i=rockets.length-1;i>=0;i--){
+    const r=rockets[i];r.trail.push({x:r.x,y:r.y});if(r.trail.length>11)r.trail.shift();
+    r.y-=r.v*dt;r.x+=Math.sin(elapsed*.045+i)*.22;
+    if(r.trail.length>1){ctx.beginPath();ctx.moveTo(r.trail[0].x,r.trail[0].y);for(const t of r.trail)ctx.lineTo(t.x,t.y);ctx.strokeStyle=r.kind==='giant'?'rgba(255,226,155,.8)':'rgba(255,239,197,.62)';ctx.lineWidth=r.kind==='giant'?3:1.8;ctx.shadowColor='#ffc76d';ctx.shadowBlur=13;ctx.stroke();ctx.shadowBlur=0;}
+    ctx.beginPath();ctx.arc(r.x,r.y,r.kind==='giant'?3.4:2.1,0,TAU);ctx.fillStyle='#fffbe9';ctx.shadowColor='#ffd27a';ctx.shadowBlur=18;ctx.fill();ctx.shadowBlur=0;
+    if(r.y<=r.target){if(r.kind==='giant')giantShow(r.x,r.y);else burst(r.x,r.y,rand(.85,1.3),Math.random()<.13?'willow':(Math.random()<.14?'ring':'normal'));rockets.splice(i,1);}
+  }
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    p.vx*=Math.pow(p.drag,dt);p.vy=p.vy*Math.pow(p.drag,dt)+p.gravity*dt;p.life-=dt;
+    if(p.life<=0){particles.splice(i,1);continue;}
+    const alpha=Math.min(1,p.life/25,Math.sqrt(p.life/p.max));
+    ctx.globalAlpha=alpha*.55;ctx.strokeStyle=p.color;ctx.lineWidth=Math.max(.7,p.size*.65);ctx.shadowColor=p.color;ctx.shadowBlur=p.glow;
+    ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x-(p.vx*.7),p.y-(p.vy*.7));ctx.stroke();
+    ctx.globalAlpha=alpha;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,TAU);ctx.fill();
+  }
+  ctx.restore();ctx.globalAlpha=1;ctx.shadowBlur=0;
+  if(flash>.006){ctx.fillStyle=`rgba(255,239,210,${flash})`;ctx.fillRect(0,0,W,H);flash*=Math.pow(.78,dt);}
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),1900);}
+function apply(){const to=$('to').value.trim()||'最特别的你',from=$('from').value.trim()||'一份特别的祝福',words=$('words').value.trim()||'愿新的一年，万事顺意。';$('recipient').textContent='致 '+to;$('message').textContent=words;$('signature').textContent='—— '+from;$('year').textContent=$('yearSelect').value;palette=$('palette').value;toast('专属新年祝福已生成');for(let i=0;i<5;i++)setTimeout(()=>launch(rand(W*.12,W*.88),rand(H*.12,H*.48)),i*190);setTimeout(()=>launch(rand(W*.24,W*.76),rand(H*.17,H*.42),'giant'),1250);}
+$('apply').onclick=apply;
+const blessings=['愿新岁胜旧岁，欢愉且胜意，万事皆可期。','愿你新的一年，有趣有盼，无灾无难；心中有光，脚下有路。','愿所有努力都有回响，所有美好如期而至。','愿新年，日子滚烫，人生可爱；所求皆如愿，所行皆坦途。','愿你眼里有光，心中有爱，三餐四季，温柔有趣。','愿新的一年，平安喜乐，得偿所愿，步步生花。'];
+$('random').onclick=()=>{$('words').value=blessings[Math.floor(Math.random()*blessings.length)];apply();};
+$('fire').onclick=()=>{for(let i=0;i<8;i++)setTimeout(()=>launch(rand(W*.06,W*.94),rand(H*.10,H*.60)),i*125);};
+$('giant').onclick=()=>{launch(rand(W*.20,W*.80),rand(H*.16,H*.42),'giant');toast('巨型烟花正在升空');};
+canvas.addEventListener('pointerdown',e=>{if(e.shiftKey)giantShow(e.clientX,e.clientY);else burst(e.clientX,e.clientY,1.2,'normal');});
+function hide(){document.body.classList.toggle('clean');}
+$('hide').onclick=hide;addEventListener('keydown',e=>{if(e.key.toLowerCase()==='h')hide();if(e.key.toLowerCase()==='r')$('fire').click();});
+$('fullscreen').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){toast('当前浏览器不支持全屏');}};
+$('export').onclick=()=>{
+  const c=document.createElement('canvas');c.width=1200;c.height=1500;const g=c.getContext('2d');
+  const grad=g.createLinearGradient(0,0,900,1500);grad.addColorStop(0,'#101735');grad.addColorStop(.55,'#24152b');grad.addColorStop(1,'#080b20');g.fillStyle=grad;g.fillRect(0,0,c.width,c.height);
+  for(let i=0;i<180;i++){g.fillStyle=`rgba(255,231,183,${Math.random()*.7})`;g.beginPath();g.arc(Math.random()*1200,Math.random()*1500,Math.random()*2+0.5,0,Math.PI*2);g.fill();}
+  g.textAlign='center';g.shadowColor='#ffc76c';g.shadowBlur=24;g.fillStyle='#ffe8b1';g.font='28px sans-serif';g.fillText('岁序更替 · 华章日新',600,300);
+  g.shadowBlur=30;g.fillStyle='#ffe7a4';g.font='bold 190px Georgia';g.fillText($('year').textContent,600,570);
+  g.shadowBlur=15;g.fillStyle='#fff3d9';g.font='48px sans-serif';g.fillText($('recipient').textContent,600,720);
+  g.shadowBlur=0;g.fillStyle='#f2d9b2';g.font='30px sans-serif';
+  const lines=$('message').textContent.split(/\n/);lines.forEach((line,i)=>g.fillText(line,600,830+i*58,1050));
+  g.fillStyle='#c9ad82';g.font='24px sans-serif';g.fillText($('signature').textContent,600,1190);
+  g.fillStyle='rgba(255,231,190,.55)';g.font='16px Georgia';g.fillText('A NEW CHAPTER BEGINS',600,1370);
+  const a=document.createElement('a');a.download='新年专属祝福卡.png';a.href=c.toDataURL('image/png');a.click();toast('祝福卡已保存');
+};
+apply();
+})();
+</script>
+</body>
+</html>
